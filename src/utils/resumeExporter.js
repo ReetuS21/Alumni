@@ -97,6 +97,7 @@ const buildResume = async (rawProfile) => {
   // ---- Header ----
   write(profile.name || "Your Name", { size: 20, bold: true, gap: 2, color: 0 });
   if (profile.designation) write(profile.designation, { size: 11.5, gap: 3 });
+  write(profile.collegeName, { size: 10, gap: 3 });
   write([profile.email, profile.phone, profile.location].filter(Boolean).join("  |  "), { size: 10, gap: 1 });
   const { links } = profile;
   [

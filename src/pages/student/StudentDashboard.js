@@ -6,6 +6,7 @@ import { db } from "../../firebase";
 import { useAuth } from "../../context/AuthContext";
 import { useLiveDoc, useLiveQuery } from "../../hooks/useLive";
 import { normalizeStudentProfile, profileCompleteness } from "../../utils/profile";
+import { CollegeIdentity } from "../../components/CollegeIdentity";
 import { PostFeed } from "../../components/PostFeed";
 import { GlobalDiscussionBox } from "../../components/GlobalDiscussionBox";
 import { PageHeader, StatCard } from "../../components/ui";
@@ -23,6 +24,11 @@ export const StudentDashboard = () => {
   return (
     <>
       <PageHeader title={`Welcome back, ${firstName}`} subtitle="Latest openings, notices and tests." />
+
+      <div className="card flex flex-wrap items-center justify-between gap-3 p-4">
+        <CollegeIdentity profile={profileDoc || {}} />
+        <Link to={`/students/${user.uid}`} className="btn btn-secondary btn-sm">View my profile</Link>
+      </div>
 
       <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
         <StatCard label="Openings" value={hiring.length} icon={Briefcase} tone="blue" />

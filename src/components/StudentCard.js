@@ -1,5 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import { CollegeIdentity } from "./CollegeIdentity";
 import { MapPin } from "lucide-react";
 import { PersonAvatar } from "../context/PeopleContext";
 import { MessageButton } from "./MessageButton";
@@ -25,6 +26,7 @@ export const StudentCard = ({ student, actions, highlight = [] }) => {
           )}
         </div>
       </div>
+      <CollegeIdentity profile={student} className="mt-3 border-t border-slate-100 pt-3" />
       {skills.length > 0 && (
         <div className="mt-3 flex flex-wrap gap-1.5">
           {skills.slice(0, 8).map((s) => (

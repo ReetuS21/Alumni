@@ -187,6 +187,10 @@ export const ProfileBuilder = () => {
       setMessage({ tone: "error", text: "Please enter your name." });
       return;
     }
+    if (!profile.collegeName.trim()) {
+      setMessage({ tone: "error", text: "Please enter your college name." });
+      return;
+    }
     setSaving(true);
     setMessage(null);
     try {
@@ -244,6 +248,9 @@ export const ProfileBuilder = () => {
             </Field>
             <Field label="Designation / headline">
               <input className="input" value={profile.designation} onChange={setInput("designation")} placeholder="MCA Student | Full-Stack Developer" />
+            </Field>
+            <Field label="College name" className="sm:col-span-2">
+              <input required maxLength={180} className="input" value={profile.collegeName} onChange={setInput("collegeName")} placeholder="Your college / institute name" />
             </Field>
             <Field label="Email">
               <input className="input" value={profile.email} disabled />

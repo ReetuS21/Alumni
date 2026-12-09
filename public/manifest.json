@@ -3,8 +3,8 @@
   "name": "Alumni Hub — Role-Based Networking Platform",
   "icons": [
     {
-      "src": "alumnihublogo.png",
-      "sizes": "512x512",
+      "src": "college-logo.png",
+      "sizes": "455x451",
       "type": "image/png"
     }
   ],

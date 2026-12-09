@@ -1,5 +1,8 @@
+import { DEFAULT_COLLEGE_NAME, studentCollegeName } from "./college";
+
 /** Shape of a student profile (studentProfiles/{uid}). */
 export const emptyStudentProfile = () => ({
+  collegeName: DEFAULT_COLLEGE_NAME,
   designation: "",
   summary: "",
   phone: "",
@@ -21,6 +24,7 @@ export const normalizeStudentProfile = (raw = {}) => {
   const base = emptyStudentProfile();
   const p = { ...base, ...raw, links: { ...base.links, ...(raw.links || {}) } };
   const arr = (v) => (Array.isArray(v) ? v : v ? [v] : []);
+  p.collegeName = studentCollegeName(raw);
   p.skills = arr(p.skills);
   p.tools = arr(p.tools);
   p.languages = arr(p.languages);

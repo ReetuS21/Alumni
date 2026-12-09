@@ -1,5 +1,6 @@
 import React from "react";
 import { Award, Briefcase, ExternalLink, GraduationCap, Languages, Mail, MapPin, Phone, Wrench } from "lucide-react";
+import { CollegeIdentity } from "./CollegeIdentity";
 import { toUrl } from "../utils/format";
 import { Avatar } from "./ui";
 import { avatarUrl } from "../utils/upload";
@@ -44,6 +45,7 @@ export const StudentProfileView = ({ profile, actions }) => {
                 <h1 className="text-2xl font-bold tracking-tight">{p.name}</h1>
               </div>
               <p className="text-slate-600">{p.designation || "Student"}</p>
+              <CollegeIdentity profile={p} className="mt-3" />
               <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm text-slate-500">
                 {p.email && (
                   <a href={`mailto:${p.email}`} className="inline-flex items-center gap-1.5 hover:text-blue-700">

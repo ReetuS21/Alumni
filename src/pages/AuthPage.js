@@ -104,7 +104,7 @@ export const AuthPage = () => {
         <div className="pointer-events-none absolute -bottom-32 -left-20 h-96 w-96 rounded-full bg-indigo-400/20 blur-3xl" />
 
         <div className="relative flex items-center gap-3">
-          <img src={`${process.env.PUBLIC_URL}/alumnihublogo.png`} alt="" className="h-11 w-11 rounded-xl bg-white/10 object-cover" />
+          <img src={`${process.env.PUBLIC_URL}/college-logo.png`} alt="College logo" className="h-11 w-11 rounded-xl bg-white p-1 object-contain" />
           <span className="text-xl font-bold">Alumni Hub</span>
         </div>
 
@@ -141,7 +141,7 @@ export const AuthPage = () => {
         <div className="w-full max-w-md">
           <div className="mb-8 lg:hidden">
             <div className="flex items-center gap-3">
-              <img src={`${process.env.PUBLIC_URL}/alumnihublogo.png`} alt="" className="h-10 w-10 rounded-xl" />
+              <img src={`${process.env.PUBLIC_URL}/college-logo.png`} alt="College logo" className="h-10 w-10 rounded-xl" />
               <span className="text-xl font-semibold tracking-tight">Alumni Hub</span>
             </div>
             <p className="mt-2 text-sm text-slate-500">Where your campus connects to careers.</p>

@@ -14,7 +14,7 @@ export const SetupNotice = () => (
   <div className="flex min-h-screen items-center justify-center bg-slate-50 p-4">
     <div className="card w-full max-w-xl p-6 sm:p-8">
       <div className="mb-6 flex items-center gap-3">
-        <img src={`${process.env.PUBLIC_URL}/alumnihublogo.png`} alt="" className="h-11 w-11 rounded-xl" />
+        <img src={`${process.env.PUBLIC_URL}/college-logo.png`} alt="College logo" className="h-11 w-11 rounded-xl" />
         <div>
           <h1 className="text-xl font-bold">Alumni Hub</h1>
           <p className="text-sm text-slate-500">Firebase is not configured yet</p>

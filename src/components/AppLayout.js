@@ -80,7 +80,7 @@ const usePendingCount = (enabled) => {
 
 const Brand = ({ compact = false }) => (
   <Link to="/" className="flex items-center gap-2.5">
-    <img src={`${process.env.PUBLIC_URL}/alumnihublogo.png`} alt="" className={`${compact ? "h-8 w-8" : "h-9 w-9"} rounded-lg object-cover`} />
+    <img src={`${process.env.PUBLIC_URL}/college-logo.png`} alt="College logo" className={`${compact ? "h-8 w-8" : "h-9 w-9"} rounded-lg object-contain`} />
     <span className="text-[15px] font-semibold tracking-tight text-slate-900">Alumni Hub</span>
   </Link>
 );
