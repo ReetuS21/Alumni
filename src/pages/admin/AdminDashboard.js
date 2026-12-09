@@ -8,7 +8,7 @@ import { PersonAvatar } from "../../context/PeopleContext";
 import { reviewUser } from "../../services/api";
 import { useLiveQuery } from "../../hooks/useLive";
 import { formatDate } from "../../utils/format";
-import { EmailBadge, ReviewActions, UserDetailsModal, detailLines, useAllUsers, useRegistrationDetails } from "../../components/admin/AdminUserTools";
+import { ReviewActions, UserDetailsModal, detailLines, useAllUsers, useRegistrationDetails } from "../../components/admin/AdminUserTools";
 import { Alert, EmptyState, PageHeader, RoleBadge, Spinner, StatCard } from "../../components/ui";
 
 const PendingRow = ({ user, onOpen, checked, onCheck }) => {
@@ -27,7 +27,6 @@ const PendingRow = ({ user, onOpen, checked, onCheck }) => {
           <div className="flex flex-wrap items-center gap-1.5">
             <span className="truncate font-medium text-slate-900">{user.name}</span>
             <RoleBadge role={user.role} />
-            <EmailBadge verified={user.emailVerified} />
           </div>
           <p className="truncate text-xs text-slate-500">
             {user.email} · registered {formatDate(user.createdAt) || "just now"}

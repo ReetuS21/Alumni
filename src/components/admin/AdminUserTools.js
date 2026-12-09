@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { collection, doc, getDoc, query } from "firebase/firestore";
-import { Ban, Check, ExternalLink, MailCheck, MailWarning, RotateCcw, X } from "lucide-react";
+import { Ban, Check, ExternalLink, RotateCcw, X } from "lucide-react";
 import { db } from "../../firebase";
 import { accountStatus, useAuth } from "../../context/AuthContext";
 import { useLiveQuery } from "../../hooks/useLive";
@@ -49,18 +49,6 @@ export const detailLines = (user, p) => {
     return [["Company", p.company], ["Job role", p.jobRole], ["Batch", p.batch], ["Location", p.location], ["LinkedIn", p.linkedin]];
   return [["Headline", p.designation], ["Location", p.location], ["Phone", p.phone], ["Skills", (p.skills || []).join(", ")], ["LinkedIn", p.links?.linkedin]];
 };
-
-/** Whether the person clicked the link in Firebase's verification email. */
-export const EmailBadge = ({ verified }) =>
-  verified ? (
-    <span className="badge bg-emerald-50 text-emerald-700 ring-emerald-200" title="Email address verified">
-      <MailCheck className="mr-1 h-3 w-3" /> Verified email
-    </span>
-  ) : (
-    <span className="badge bg-slate-50 text-slate-500 ring-slate-200" title="Email address not verified yet">
-      <MailWarning className="mr-1 h-3 w-3" /> Unverified email
-    </span>
-  );
 
 /** Approve / reject / suspend / reactivate buttons with a reason dialog. */
 export const ReviewActions = ({ user, size = "sm", onDone }) => {
@@ -154,7 +142,6 @@ export const UserDetailsModal = ({ user, onClose }) => {
           <div className="mt-1 flex flex-wrap gap-1.5">
             <RoleBadge role={user.role} />
             <StatusBadge status={user.status} />
-            <EmailBadge verified={user.emailVerified} />
           </div>
         </div>
       </div>

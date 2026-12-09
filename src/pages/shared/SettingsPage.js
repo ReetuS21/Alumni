@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { AlertTriangle, CheckCircle2, Download, KeyRound, MailWarning, ShieldCheck, Trash2 } from "lucide-react";
+import { AlertTriangle, Download, KeyRound, ShieldCheck, Trash2 } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
 import { exportMyData } from "../../services/api";
 import { friendlyError } from "../../utils/authErrors";
@@ -20,67 +20,6 @@ const Section = ({ icon: Icon, title, description, children, tone = "blue" }) =>
     {children}
   </section>
 );
-
-export const EmailVerification = () => {
-  const { user, resendVerification, refreshVerification } = useAuth();
-  const [busy, setBusy] = useState(false);
-  const [message, setMessage] = useState(null);
-
-  if (user.emailVerified) {
-    return (
-      <p className="flex items-center gap-2 text-sm text-emerald-700">
-        <CheckCircle2 className="h-4 w-4" /> Email verified
-      </p>
-    );
-  }
-
-  const run = async (fn) => {
-    setBusy(true);
-    setMessage(null);
-    try {
-      await fn();
-    } catch (e) {
-      setMessage({ tone: "error", text: friendlyError(e) });
-    } finally {
-      setBusy(false);
-    }
-  };
-
-  return (
-    <div className="space-y-3">
-      <p className="flex items-start gap-2 text-sm text-amber-700">
-        <MailWarning className="mt-0.5 h-4 w-4 shrink-0" /> Email not verified yet. Check your inbox (and spam).
-      </p>
-      <div className="flex flex-wrap gap-2">
-        <button
-          className="btn btn-secondary btn-sm"
-          disabled={busy}
-          onClick={() =>
-            run(async () => {
-              await resendVerification();
-              setMessage({ tone: "success", text: "Verification email sent." });
-            })
-          }
-        >
-          Resend email
-        </button>
-        <button
-          className="btn btn-primary btn-sm"
-          disabled={busy}
-          onClick={() =>
-            run(async () => {
-              const ok = await refreshVerification();
-              setMessage(ok ? { tone: "success", text: "Thanks — your email is verified." } : { tone: "warning", text: "Not verified yet. Open the link in the email first." });
-            })
-          }
-        >
-          I've verified it
-        </button>
-      </div>
-      <Alert tone={message?.tone}>{message?.text}</Alert>
-    </div>
-  );
-};
 
 export const SettingsPage = () => {
   const { user, changePassword, deleteAccount } = useAuth();
@@ -164,11 +103,6 @@ export const SettingsPage = () => {
               <RoleBadge role={user.role} />
             </dd>
           </dl>
-          {!isAdmin && (
-            <div className="mt-4 border-t border-slate-100 pt-4">
-              <EmailVerification />
-            </div>
-          )}
         </Section>
 
         <Section icon={KeyRound} title="Change password" description="Requires your current password.">

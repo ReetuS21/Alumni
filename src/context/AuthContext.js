@@ -5,7 +5,6 @@ import {
   deleteUser,
   onAuthStateChanged,
   reauthenticateWithCredential,
-  sendEmailVerification,
   sendPasswordResetEmail,
   signInWithEmailAndPassword,
   signOut,
@@ -121,7 +120,6 @@ export const AuthProvider = ({ children }) => {
       throw err;
     }
     updateProfile(cred.user, { displayName: name }).catch(() => {});
-    sendEmailVerification(cred.user, { url: `${window.location.origin}/` }).catch(() => {});
     if (!preapproved) notifyAdminOfRegistration({ uid, name, email, role });
     // Email the portal administrator about every new account; roll-list members are told they are approved.
     emailAdminNewRegistration({ name, email, role }, { preapproved });
@@ -172,18 +170,6 @@ export const AuthProvider = ({ children }) => {
 
   const resetPassword = (email) => sendPasswordResetEmail(auth, email, { url: `${window.location.origin}/auth` });
 
-  const resendVerification = () => sendEmailVerification(auth.currentUser, { url: `${window.location.origin}/` });
-
-  /** Re-reads the login from Firebase; returns true once the email address is verified. */
-  const refreshVerification = async () => {
-    await auth.currentUser.reload();
-    if (!auth.currentUser.emailVerified) return false;
-    await auth.currentUser.getIdToken(true); // the new token carries email_verified for the security rules
-    await updateDoc(doc(db, "users", auth.currentUser.uid), { emailVerified: true }).catch(() => {});
-    setAuthUser({ ...auth.currentUser });
-    return true;
-  };
-
   const reauthenticate = (password) =>
     reauthenticateWithCredential(auth.currentUser, EmailAuthProvider.credential(auth.currentUser.email, password));
 
@@ -200,16 +186,6 @@ export const AuthProvider = ({ children }) => {
     await deleteUser(current);
   };
 
-  // Keep users/{uid}.emailVerified in step with Firebase Auth so the portal administrator can see it.
-  useEffect(() => {
-    if (authUser?.emailVerified && userDoc && !userDoc.emailVerified) {
-      auth.currentUser
-        ?.getIdToken(true)
-        .then(() => updateDoc(doc(db, "users", authUser.uid), { emailVerified: true }))
-        .catch(() => {});
-    }
-  }, [authUser, userDoc]);
-
   // Rename existing administrator records after sign-in; Firestore stays the source of truth.
   useEffect(() => {
     if (!authUser || userDoc?.role !== "admin" || authUser.email !== ADMIN_EMAIL) return;
@@ -225,7 +201,7 @@ export const AuthProvider = ({ children }) => {
 
   const user =
     authUser && userDoc
-      ? { ...userDoc, uid: authUser.uid, email: authUser.email, emailVerified: Boolean(authUser.emailVerified), status: accountStatus(userDoc) }
+      ? { ...userDoc, uid: authUser.uid, email: authUser.email, status: accountStatus(userDoc) }
       : null;
 
   return (
@@ -240,8 +216,6 @@ export const AuthProvider = ({ children }) => {
         login,
         logout,
         resetPassword,
-        resendVerification,
-        refreshVerification,
         changePassword,
         deleteAccount,
       }}

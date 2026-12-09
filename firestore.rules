@@ -42,12 +42,9 @@ service cloud.firestore {
                         || (isAdmin() && request.resource.data.role == 'admin'
                             && request.resource.data.status == 'approved'));
       allow update: if (isOwner(uid)
-                        && onlyChanged(['name', 'photoURL', 'emailVerified'])
+                        && onlyChanged(['name', 'photoURL'])
                         && validName(request.resource.data.name)
-                        && validUrl(request.resource.data.get('photoURL', ''))
-                        // emailVerified may only be switched on, and only once Firebase has verified the address.
-                        && (request.resource.data.get('emailVerified', false) == resource.data.get('emailVerified', false)
-                            || (request.resource.data.emailVerified == true && request.auth.token.email_verified == true)))
+                        && validUrl(request.resource.data.get('photoURL', '')))
                     || (isAdmin() && uid != request.auth.uid
                         && onlyChanged(['status', 'reviewedAt', 'reviewedBy', 'reviewNote'])
                         && request.resource.data.status in ['pending', 'approved', 'rejected', 'suspended']);

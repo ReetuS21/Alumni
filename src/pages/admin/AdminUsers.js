@@ -30,8 +30,8 @@ export const AdminUsers = () => {
   const exportCsv = () =>
     downloadCsv(
       `users-${new Date().toISOString().slice(0, 10)}.csv`,
-      ["Name", "Email", "Email verified", "Role", "Status", "Registered", "Reviewed by", "Note"],
-      filtered.map((u) => [u.name, u.email, u.emailVerified ? "Yes" : "No", u.role, u.status, formatDate(u.createdAt), u.reviewedBy || "", u.reviewNote || ""])
+      ["Name", "Email", "Role", "Status", "Registered", "Reviewed by", "Note"],
+      filtered.map((u) => [u.name, u.email, u.role, u.status, formatDate(u.createdAt), u.reviewedBy || "", u.reviewNote || ""])
     );
 
   return (
@@ -81,7 +81,7 @@ export const AdminUsers = () => {
                 <div className="min-w-0">
                   <p className="truncate font-medium text-slate-900 hover:text-blue-700">{u.name}</p>
                   <p className="truncate text-xs text-slate-500">
-                    {u.email} {u.emailVerified && <span className="text-emerald-600" title="Email verified">✓</span>}
+                    {u.email}
                   </p>
                 </div>
               </button>
