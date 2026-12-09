@@ -23,7 +23,7 @@ const H = ({ children }) => <h2 className="text-base font-semibold text-slate-90
 export const PrivacyPage = () => (
   <Shell title="Privacy Policy">
     <p>
-      GBPIET AlumniHub is a networking and referral platform for the students, teachers and alumni of our institute. This policy explains what we collect, why,
+      GBPIET AlumniHub is a networking and referral platform for the students, faculty and alumni of our institute. This policy explains what we collect, why,
       who can see it and the choices you have. It is written with India's Digital Personal Data Protection Act, 2023 in mind.
     </p>
 
@@ -31,12 +31,12 @@ export const PrivacyPage = () => (
       <H>1. What we collect</H>
       <ul className="list-disc space-y-1 pl-5">
         <li>
-          <strong>Account details</strong> — name, email address, role (student, teacher or alumni) and a securely hashed password (handled by Google Firebase
+          <strong>Account details</strong> — name, email address, role (student, faculty or alumni) and a securely hashed password (handled by Google Firebase
           Authentication; we never see your password).
         </li>
         <li>
           <strong>Profile details you choose to add</strong> — for students: headline, summary, phone, location, skills, tools, languages, experience,
-          education, certifications, links and a profile photo; for teachers: department and designation; for alumni: company, job role, domain, experience,
+          education, certifications, links and a profile photo; for faculty: department and designation; for alumni: company, job role, domain, experience,
           location, batch, LinkedIn and a short bio.
         </li>
         <li>
@@ -65,7 +65,7 @@ export const PrivacyPage = () => (
         <li>Your profile, posts and discussion messages are visible only to signed-in, approved members of GBPIET AlumniHub.</li>
         <li>Private messages are visible only to the two people in the conversation.</li>
         <li>Applications are visible to you and to the alumnus who posted the opening. An alumnus's private notes about a student are visible only to that alumnus.</li>
-        <li>The super administrator can see account and profile details in order to approve accounts and moderate content.</li>
+        <li>The portal administrator can see account and profile details in order to approve accounts and moderate content.</li>
         <li>Accounts waiting for approval cannot see anyone else's data.</li>
       </ul>
     </section>
@@ -119,7 +119,7 @@ export const TermsPage = () => (
     <section className="space-y-2">
       <H>1. Who can join</H>
       <p>
-        GBPIET AlumniHub is for current students, teachers and alumni of the institute. Every account is reviewed by the administrator, who may refuse, suspend or
+        GBPIET AlumniHub is for current students, faculty and alumni of the institute. Every account is reviewed by the administrator, who may refuse, suspend or
         remove any account that cannot be verified or breaks these terms.
       </p>
     </section>

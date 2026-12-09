@@ -1,5 +1,6 @@
 import React, { useEffect } from "react";
 import { AlertTriangle, CheckCircle2, Info, Loader2, X } from "lucide-react";
+import { roleLabel } from "../utils/roles";
 import { initials } from "../utils/format";
 
 export const Spinner = ({ label = "Loading…", full = false }) => (
@@ -93,10 +94,9 @@ const ROLE_STYLES = {
   alumni: "bg-violet-50 text-violet-700 ring-violet-200",
   admin: "bg-slate-900 text-white ring-slate-900",
 };
-const ROLE_LABEL = { student: "Student", teacher: "Teacher", alumni: "Alumni", admin: "Admin" };
 
 export const RoleBadge = ({ role }) =>
-  role ? <span className={`badge ${ROLE_STYLES[role] || "bg-slate-50 text-slate-600 ring-slate-200"}`}>{ROLE_LABEL[role] || role}</span> : null;
+  role ? <span className={`badge ${ROLE_STYLES[role] || "bg-slate-50 text-slate-600 ring-slate-200"}`}>{roleLabel(role)}</span> : null;
 
 const TYPE_STYLES = {
   hiring: ["Hiring", "bg-blue-50 text-blue-700 ring-blue-200"],

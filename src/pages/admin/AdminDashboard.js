@@ -40,7 +40,7 @@ const PendingRow = ({ user, onOpen, checked, onCheck }) => {
   );
 };
 
-/** Super admin overview: approval queue and platform-wide numbers. */
+/** portal administrator overview: approval queue and platform-wide numbers. */
 export const AdminDashboard = () => {
   const { users, loading } = useAllUsers();
   const { data: posts } = useLiveQuery(() => query(collection(db, "posts")), []);
@@ -91,7 +91,7 @@ export const AdminDashboard = () => {
       <div className="grid grid-cols-3 gap-3 sm:gap-4 xl:grid-cols-6">
         <StatCard compact label="Pending" value={loading ? null : pending.length} icon={Clock} tone="amber" />
         <StatCard compact label="Students" value={loading ? null : approved("student")} icon={GraduationCap} tone="blue" />
-        <StatCard compact label="Teachers" value={loading ? null : approved("teacher")} icon={Presentation} tone="emerald" />
+        <StatCard compact label="Faculty" value={loading ? null : approved("teacher")} icon={Presentation} tone="emerald" />
         <StatCard compact label="Alumni" value={loading ? null : approved("alumni")} icon={Building2} tone="violet" />
         <StatCard compact label="Posts" value={posts.length} icon={FileText} tone="blue" />
         <StatCard compact label="Messages" value={messages} icon={MessagesSquare} tone="emerald" />

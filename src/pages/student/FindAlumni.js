@@ -21,7 +21,7 @@ const tally = (list) => {
 
 /**
  * Alumni directory. Students use it to find alumni at target companies;
- * teachers (`teacherView`) also get counts and a CSV export.
+ * faculty (`teacherView`) also get counts and a CSV export.
  */
 export const FindAlumni = ({ teacherView = false }) => {
   const { alumni, loading, error } = useAlumni();

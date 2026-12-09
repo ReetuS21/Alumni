@@ -18,6 +18,8 @@ import { deleteMyData, isPreapproved, notifyAdminOfRegistration } from "../servi
 import { emptyStudentProfile } from "../utils/profile";
 import { emailAccountApproved, emailAdminNewRegistration } from "../utils/email";
 
+import { ADMIN_NAME } from "../utils/roles";
+
 const AuthContext = createContext(null);
 
 export const ROLES = ["student", "teacher", "alumni"];
@@ -98,7 +100,7 @@ export const AuthProvider = ({ children }) => {
     const uid = cred.user.uid;
     email = cred.user.email; // Firebase normalises the address (lower-case); rules compare against it
 
-    // Emails on the super admin's roll list are approved straight away; everyone else waits for review.
+    // Emails on the portal administrator's roll list are approved straight away; everyone else waits for review.
     const preapproved = await isPreapproved(email, role);
     const status = preapproved ? "approved" : "pending";
 
@@ -121,7 +123,7 @@ export const AuthProvider = ({ children }) => {
     updateProfile(cred.user, { displayName: name }).catch(() => {});
     sendEmailVerification(cred.user, { url: `${window.location.origin}/` }).catch(() => {});
     if (!preapproved) notifyAdminOfRegistration({ uid, name, email, role });
-    // Email the Super Admin about every new account; roll-list members are told they are approved.
+    // Email the portal administrator about every new account; roll-list members are told they are approved.
     emailAdminNewRegistration({ name, email, role }, { preapproved });
     if (preapproved) emailAccountApproved({ name, email });
 
@@ -198,13 +200,26 @@ export const AuthProvider = ({ children }) => {
     await deleteUser(current);
   };
 
-  // Keep users/{uid}.emailVerified in step with Firebase Auth so the super admin can see it.
+  // Keep users/{uid}.emailVerified in step with Firebase Auth so the portal administrator can see it.
   useEffect(() => {
     if (authUser?.emailVerified && userDoc && !userDoc.emailVerified) {
       auth.currentUser
         ?.getIdToken(true)
         .then(() => updateDoc(doc(db, "users", authUser.uid), { emailVerified: true }))
         .catch(() => {});
+    }
+  }, [authUser, userDoc]);
+
+  // Rename existing administrator records after sign-in; Firestore stays the source of truth.
+  useEffect(() => {
+    if (!authUser || userDoc?.role !== "admin" || authUser.email !== ADMIN_EMAIL) return;
+    if (userDoc.name !== ADMIN_NAME) {
+      updateDoc(doc(db, "users", authUser.uid), { name: ADMIN_NAME })
+        .catch((err) => console.error("Could not update administrator name:", err));
+    }
+    if (authUser.displayName !== ADMIN_NAME) {
+      updateProfile(auth.currentUser, { displayName: ADMIN_NAME })
+        .catch((err) => console.error("Could not update administrator display name:", err));
     }
   }, [authUser, userDoc]);
 

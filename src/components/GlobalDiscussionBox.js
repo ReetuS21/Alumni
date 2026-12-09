@@ -14,7 +14,7 @@ const PAGE = 100;
 
 /**
  * Module 2 — Global Discussion Box.
- * One shared real-time chat for students, teachers and alumni, delivered with Firestore listeners.
+ * One shared real-time chat for students, faculty and alumni, delivered with Firestore listeners.
  */
 export const GlobalDiscussionBox = ({ className = "h-[560px]" }) => {
   const { user } = useAuth();
@@ -96,7 +96,7 @@ export const GlobalDiscussionBox = ({ className = "h-[560px]" }) => {
           </div>
           <div>
             <h2 className="text-sm font-semibold">Discussion</h2>
-            <p className="text-xs text-slate-400">Students · Teachers · Alumni</p>
+            <p className="text-xs text-slate-400">Students · Faculty · Alumni</p>
           </div>
         </div>
         <span className="flex items-center gap-1.5 text-xs font-medium text-emerald-600">

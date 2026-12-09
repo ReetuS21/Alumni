@@ -29,7 +29,7 @@ const Chips = ({ items, tone = "" }) =>
 
 const LINK_LABELS = { linkedin: "LinkedIn", github: "GitHub", portfolio: "Portfolio", other: "Other" };
 
-/** Full read-only student profile (used by teachers, alumni and the student themself). */
+/** Full read-only student profile (used by faculty, alumni and the student themself). */
 export const StudentProfileView = ({ profile, actions }) => {
   const p = profile;
   const links = Object.entries(p.links || {}).filter(([, url]) => url);

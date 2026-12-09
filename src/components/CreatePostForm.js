@@ -15,7 +15,7 @@ const TYPE_OPTIONS = {
 
 const emptyMeta = { company: "", jobRole: "", location: "", deadline: "", link: "", skills: "" };
 
-/** Teachers: notice / poll. Alumni: hiring post / skill test. (Enforced again in Firestore rules.) */
+/** Faculty: notice / poll. Alumni: hiring post / skill test. (Enforced again in Firestore rules.) */
 export const CreatePostForm = ({ types, defaults = {}, onCreated }) => {
   const { user } = useAuth();
   const [type, setType] = useState(types[0]);

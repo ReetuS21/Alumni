@@ -17,7 +17,7 @@ const FILTERS = [
   { value: "poll", label: "Polls" },
 ];
 
-/** Live feed of posts from teachers and alumni, newest first. */
+/** Live feed of posts from faculty and alumni, newest first. */
 export const PostFeed = ({ title = "Feed" }) => {
   const { user } = useAuth();
   const [filter, setFilter] = useState("all");

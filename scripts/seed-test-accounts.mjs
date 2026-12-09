@@ -1,10 +1,10 @@
 /**
- * Sets up the super admin account in your Firebase project.
+ * Sets up the portal administrator account in your Firebase project.
  *
- *   npm run seed                      → super admin only (use this for the real, live project)
+ *   npm run seed                      → portal administrator only (use this for the real, live project)
  *   npm run seed -- --demo            → also creates 3 demo accounts with sample posts (local testing only)
  *
- * The super admin password comes from SUPER_ADMIN_PASSWORD (shell or .env), default "alumni267".
+ * The portal administrator password comes from SUPER_ADMIN_PASSWORD (shell or .env), default "alumni267".
  * Change it from Settings → Change password after the first login.
  *
  * Reads the Firebase keys from .env (same variables the app uses). Safe to run more than once.
@@ -73,7 +73,7 @@ const ACCOUNTS = [
         options: ["Full-stack with React & Node.js", "Cloud & DevOps basics", "AI app development with Python"],
       },
     ],
-    message: "Welcome to GBPIET AlumniHub! Students, post your questions here — teachers and alumni will answer.",
+    message: "Welcome to GBPIET AlumniHub! Students, post your questions here — faculty and alumni will answer.",
   },
   {
     email: "alumni@gmail.com",
@@ -155,20 +155,23 @@ const signInOrCreate = async (email, name, password) => {
   }
 };
 
-const ADMIN = { email: "superadmin@gmail.com", name: "Super Admin" };
+const ADMIN = { email: "superadmin@gmail.com", name: "Portal administrator" };
 
 const run = async () => {
   console.log(`Seeding project "${config.projectId}"…
 `);
 
-  // 1) Super admin account
+  // 1) portal administrator account
   console.log(`ADMIN: ${ADMIN.email}`);
   const adminUser = await signInOrCreate(ADMIN.email, ADMIN.name, PASSWORD);
   const adminRef = doc(db, "users", adminUser.uid);
   if (!(await getDoc(adminRef)).exists()) {
     await setDoc(adminRef, { uid: adminUser.uid, name: ADMIN.name, email: ADMIN.email, role: "admin", status: "approved", createdAt: serverTimestamp() });
-    console.log("  ✓ super admin record created");
+    console.log("  ✓ portal administrator record created");
+  } else {
+    await updateDoc(adminRef, { name: ADMIN.name });
   }
+  await updateProfile(adminUser, { displayName: ADMIN.name });
   await signOut(auth);
   console.log("");
 
@@ -195,7 +198,7 @@ const run = async () => {
     await signOut(auth);
   }
 
-  // 3) Super admin approves the test accounts and marks older accounts (no status yet) as approved
+  // 3) portal administrator approves the test accounts and marks older accounts (no status yet) as approved
   console.log("\nADMIN: approving accounts");
   await signInWithEmailAndPassword(auth, ADMIN.email, PASSWORD);
   const testUids = new Set(ready.map((r) => r.uid));
@@ -250,7 +253,7 @@ const run = async () => {
     await signOut(auth);
   }
 
-  console.log(`\nDone. Super admin: ${ADMIN.email}`);
+  console.log(`\nDone. portal administrator: ${ADMIN.email}`);
   if (DEMO) ACCOUNTS.forEach((a) => console.log(`  demo ${a.role.padEnd(8)} ${a.email} / ${DEMO_PASSWORD}`));
   process.exit(0);
 };

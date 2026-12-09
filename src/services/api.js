@@ -19,7 +19,7 @@ import { emailAccountApproved } from "../utils/email";
 // ---------- Notifications ----------
 
 /**
- * In-app notification for one person (`toUid` = "admin" reaches the super admin).
+ * In-app notification for one person (`toUid` = "admin" reaches the portal administrator).
  * Never throws: a failed notification must not undo the action that triggered it.
  */
 export const notify = async (from, { toUid, type, title, body = "", link = "" }) => {
@@ -53,7 +53,7 @@ export const markAllNotificationsRead = async (items) => {
 
 export const deleteNotification = (id) => deleteDoc(doc(db, "notifications", id));
 
-/** Tells the super admin about a new registration. */
+/** Tells the portal administrator about a new registration. */
 export const notifyAdminOfRegistration = (user) =>
   notify(user, {
     toUid: "admin",
@@ -296,7 +296,7 @@ export const countUsersByRole = async (role) => {
   return snap.data().count;
 };
 
-// ---------- Super admin ----------
+// ---------- portal administrator ----------
 
 const REVIEW_TEXT = {
   approved: ["Your GBPIET AlumniHub account is approved", "Welcome aboard! You can now use every feature of GBPIET AlumniHub."],
@@ -332,7 +332,7 @@ export const addPreapproved = async (admin, entries) => {
 
 export const removePreapproved = (email) => deleteDoc(doc(db, "preapproved", email));
 
-/** True when the super admin added this email (with this role) to the roll list. */
+/** True when the portal administrator added this email (with this role) to the roll list. */
 export const isPreapproved = async (email, role) => {
   try {
     const snap = await getDoc(doc(db, "preapproved", email.toLowerCase()));

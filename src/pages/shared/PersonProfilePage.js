@@ -12,7 +12,7 @@ import { EmptyState, RoleBadge, Spinner } from "../../components/ui";
 
 const PROFILE_COLLECTION = { teacher: "teacherProfiles", alumni: "alumniProfiles" };
 
-/** Read-only profile for teachers and alumni (students use /students/:uid). */
+/** Read-only profile for faculty and alumni (students use /students/:uid). */
 export const PersonProfilePage = () => {
   const { uid } = useParams();
   const { user } = useAuth();

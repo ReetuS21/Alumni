@@ -55,7 +55,7 @@ export const AdminUsers = () => {
           <select className="input sm:w-44" value={role} onChange={(e) => setRole(e.target.value)} aria-label="Role">
             <option value="all">All roles</option>
             <option value="student">Students</option>
-            <option value="teacher">Teachers</option>
+            <option value="teacher">Faculty</option>
             <option value="alumni">Alumni</option>
           </select>
         </div>

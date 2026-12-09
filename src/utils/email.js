@@ -11,7 +11,7 @@ const PUBLIC_KEY = process.env.REACT_APP_EMAILJS_PUBLIC_KEY;
 
 export const isEmailConfigured = Boolean(SERVICE_ID && TEMPLATE_ID && PUBLIC_KEY);
 
-/** Inbox that receives "new registration" emails for the Super Admin. */
+/** Inbox that receives "new registration" emails for the portal administrator. */
 export const ADMIN_ALERT_EMAIL = process.env.REACT_APP_ADMIN_ALERT_EMAIL || "";
 
 const appLink = (path = "/") => `${window.location.origin}${path}`;
@@ -38,13 +38,13 @@ export const sendEmail = async ({ toEmail, toName = "", subject, message, link =
   }
 };
 
-const ROLE_LABEL = { student: "Student", teacher: "Teacher", alumni: "Alumni" };
+const ROLE_LABEL = { student: "Student", teacher: "Faculty", alumni: "Alumni" };
 
-/** Super Admin: someone just created an account. */
+/** portal administrator: someone just created an account. */
 export const emailAdminNewRegistration = ({ name, email, role }, { preapproved = false } = {}) =>
   sendEmail({
     toEmail: ADMIN_ALERT_EMAIL,
-    toName: "Super Admin",
+    toName: "Portal administrator",
     subject: `New ${ROLE_LABEL[role] || role} registration on GBPIET AlumniHub: ${name}`,
     message: preapproved
       ? `${name} (${email}) registered as ${ROLE_LABEL[role] || role}. The email is on the roll list, so the account was approved automatically.`

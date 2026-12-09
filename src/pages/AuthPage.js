@@ -7,7 +7,7 @@ import { Alert, Field, SegmentedControl, Spinner } from "../components/ui";
 
 const ROLE_OPTIONS = [
   { value: "student", label: "Student", icon: GraduationCap },
-  { value: "teacher", label: "Teacher", icon: BookOpen },
+  { value: "teacher", label: "Faculty", icon: BookOpen },
   { value: "alumni", label: "Alumni", icon: Briefcase },
 ];
 

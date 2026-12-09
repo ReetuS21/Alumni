@@ -8,6 +8,7 @@ import { addPreapproved, removePreapproved, reviewUser } from "../../services/ap
 import { useAllUsers } from "../../components/admin/AdminUserTools";
 import { downloadCsv } from "../../utils/csv";
 import { formatDate, includesText } from "../../utils/format";
+import { roleLabel } from "../../utils/roles";
 import { friendlyError } from "../../utils/authErrors";
 import { Alert, EmptyState, Field, PageHeader, RoleBadge, Spinner, StatusBadge } from "../../components/ui";
 
@@ -44,7 +45,7 @@ export const parseRollList = (text, defaultRole) => {
   return { entries: unique, invalid };
 };
 
-/** The super admin's list of known students, teachers and alumni — they skip the approval queue. */
+/** The portal administrator's list of known students, faculty and alumni — they skip the approval queue. */
 export const AdminRollList = () => {
   const { user } = useAuth();
   const { data: list, loading } = useLiveQuery(() => query(collection(db, "preapproved")), []);
@@ -106,7 +107,7 @@ export const AdminRollList = () => {
     }
   };
 
-  const template = () => downloadCsv("roll-list-template.csv", ["email", "role", "name"], [["student1@college.edu", "student", "Student Name"], ["teacher1@college.edu", "teacher", "Teacher Name"]]);
+  const template = () => downloadCsv("roll-list-template.csv", ["email", "role", "name"], [["student1@college.edu", "student", "Student Name"], ["teacher1@college.edu", "teacher", "Faculty Name"]]);
 
   return (
     <>
@@ -130,7 +131,7 @@ export const AdminRollList = () => {
               <select className="input" value={defaultRole} onChange={(e) => setDefaultRole(e.target.value)}>
                 {ROLES.map((r) => (
                   <option key={r} value={r}>
-                    {r[0].toUpperCase() + r.slice(1)}
+                    {roleLabel(r)}
                   </option>
                 ))}
               </select>
@@ -177,7 +178,7 @@ export const AdminRollList = () => {
                       account.role === r.role ? (
                         <StatusBadge status={account.status} />
                       ) : (
-                        <span className="badge bg-amber-50 text-amber-700 ring-amber-200">registered as {account.role}</span>
+                        <span className="badge bg-amber-50 text-amber-700 ring-amber-200">registered as {roleLabel(account.role)}</span>
                       )
                     ) : (
                       <span className="badge bg-slate-50 text-slate-500 ring-slate-200">not registered</span>

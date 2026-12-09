@@ -7,6 +7,7 @@ import { accountStatus, useAuth } from "../../context/AuthContext";
 import { useLiveQuery } from "../../hooks/useLive";
 import { reviewUser } from "../../services/api";
 import { formatDate, millis, toUrl } from "../../utils/format";
+import { roleLabel } from "../../utils/roles";
 import { friendlyError } from "../../utils/authErrors";
 import { Alert, Field, Modal, RoleBadge, Spinner, StatusBadge } from "../ui";
 import { PersonAvatar } from "../../context/PeopleContext";
@@ -197,7 +198,7 @@ export const UserDetailsModal = ({ user, onClose }) => {
         </Link>
       )}
       <Alert tone="info" className="mt-4">
-        Check that the name and email belong to a real {user.role} of your institute before approving.
+        Check that the name and email belong to a real {roleLabel(user.role)} member of your institute before approving.
       </Alert>
     </Modal>
   );

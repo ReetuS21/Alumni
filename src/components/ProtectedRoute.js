@@ -46,7 +46,7 @@ export const ProtectedRoute = ({ role }) => {
     );
   }
 
-  // New accounts stay here until the super admin approves them (the screen updates live).
+  // New accounts stay here until the portal administrator approves them (the screen updates live).
   if (user.role !== "admin" && user.status !== "approved") return <AccountStatusScreen />;
 
   if (role && user.role !== role) return <Navigate to={dashboardPath(user.role)} replace />;
