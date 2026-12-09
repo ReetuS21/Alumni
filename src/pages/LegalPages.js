@@ -3,13 +3,13 @@ import { Link } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 
 const UPDATED = "8 October 2026";
-const CONTACT = process.env.REACT_APP_CONTACT_EMAIL || "the Alumni Hub administrator at your institute";
+const CONTACT = process.env.REACT_APP_CONTACT_EMAIL || "the GBPIET AlumniHub administrator at your institute";
 
 const Shell = ({ title, children }) => (
   <div className="min-h-screen bg-slate-50 px-4 py-10">
     <article className="card mx-auto max-w-3xl p-5 sm:p-10">
       <Link to="/" className="btn btn-ghost btn-sm -ml-2 mb-6">
-        <ArrowLeft className="h-4 w-4" /> Back to Alumni Hub
+        <ArrowLeft className="h-4 w-4" /> Back to GBPIET AlumniHub
       </Link>
       <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">{title}</h1>
       <p className="mt-1 text-sm text-slate-400">Last updated {UPDATED}</p>
@@ -23,7 +23,7 @@ const H = ({ children }) => <h2 className="text-base font-semibold text-slate-90
 export const PrivacyPage = () => (
   <Shell title="Privacy Policy">
     <p>
-      Alumni Hub is a networking and referral platform for the students, teachers and alumni of our institute. This policy explains what we collect, why,
+      GBPIET AlumniHub is a networking and referral platform for the students, teachers and alumni of our institute. This policy explains what we collect, why,
       who can see it and the choices you have. It is written with India's Digital Personal Data Protection Act, 2023 in mind.
     </p>
 
@@ -62,7 +62,7 @@ export const PrivacyPage = () => (
     <section className="space-y-2">
       <H>3. Who can see it</H>
       <ul className="list-disc space-y-1 pl-5">
-        <li>Your profile, posts and discussion messages are visible only to signed-in, approved members of Alumni Hub.</li>
+        <li>Your profile, posts and discussion messages are visible only to signed-in, approved members of GBPIET AlumniHub.</li>
         <li>Private messages are visible only to the two people in the conversation.</li>
         <li>Applications are visible to you and to the alumnus who posted the opening. An alumnus's private notes about a student are visible only to that alumnus.</li>
         <li>The super administrator can see account and profile details in order to approve accounts and moderate content.</li>
@@ -114,12 +114,12 @@ export const PrivacyPage = () => (
 
 export const TermsPage = () => (
   <Shell title="Terms of Use">
-    <p>By creating an account on Alumni Hub you agree to these terms.</p>
+    <p>By creating an account on GBPIET AlumniHub you agree to these terms.</p>
 
     <section className="space-y-2">
       <H>1. Who can join</H>
       <p>
-        Alumni Hub is for current students, teachers and alumni of the institute. Every account is reviewed by the administrator, who may refuse, suspend or
+        GBPIET AlumniHub is for current students, teachers and alumni of the institute. Every account is reviewed by the administrator, who may refuse, suspend or
         remove any account that cannot be verified or breaks these terms.
       </p>
     </section>
@@ -148,7 +148,7 @@ export const TermsPage = () => (
     <section className="space-y-2">
       <H>4. Referrals and opportunities</H>
       <p>
-        Alumni share openings and referrals in a personal capacity. Alumni Hub and the institute do not guarantee interviews, jobs or the accuracy of any
+        Alumni share openings and referrals in a personal capacity. GBPIET AlumniHub and the institute do not guarantee interviews, jobs or the accuracy of any
         posting. Always check opportunities through the company's official channels.
       </p>
     </section>
@@ -156,7 +156,7 @@ export const TermsPage = () => (
     <section className="space-y-2">
       <H>5. Content</H>
       <p>
-        You keep ownership of what you post. You allow Alumni Hub to show it to other approved members for the purposes of the platform. The administrator may
+        You keep ownership of what you post. You allow GBPIET AlumniHub to show it to other approved members for the purposes of the platform. The administrator may
         remove content that breaks these terms.
       </p>
     </section>

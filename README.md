@@ -1,4 +1,4 @@
-# Alumni Hub
+# GBPIET AlumniHub
 
 A role-based networking and referral platform for **students, teachers and alumni** (MCA project).
 React (Create React App) + Tailwind CSS + Firebase (Auth, Cloud Firestore), deployed on Vercel. Everything runs on free plans.

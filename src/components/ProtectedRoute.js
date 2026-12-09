@@ -36,7 +36,7 @@ export const ProtectedRoute = ({ role }) => {
         <div className="card max-w-md p-6 text-center">
           <h2 className="text-lg font-semibold">Account not set up</h2>
           <p className="mt-2 text-sm text-slate-500">
-            This login has no Alumni Hub role assigned. Please register again or contact the administrator.
+            This login has no GBPIET AlumniHub role assigned. Please register again or contact the administrator.
           </p>
           <button className="btn btn-secondary mt-4" onClick={logout}>
             Sign out

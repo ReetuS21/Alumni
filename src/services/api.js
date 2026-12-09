@@ -299,9 +299,9 @@ export const countUsersByRole = async (role) => {
 // ---------- Super admin ----------
 
 const REVIEW_TEXT = {
-  approved: ["Your Alumni Hub account is approved", "Welcome aboard! You can now use every feature of Alumni Hub."],
-  rejected: ["Your Alumni Hub registration was not approved", "The administrator could not verify your account."],
-  suspended: ["Your Alumni Hub account has been suspended", "Please contact your institute for help."],
+  approved: ["Your GBPIET AlumniHub account is approved", "Welcome aboard! You can now use every feature of GBPIET AlumniHub."],
+  rejected: ["Your GBPIET AlumniHub registration was not approved", "The administrator could not verify your account."],
+  suspended: ["Your GBPIET AlumniHub account has been suspended", "Please contact your institute for help."],
 };
 
 export const reviewUser = async (admin, target, status, reviewNote = "") => {

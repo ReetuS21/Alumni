@@ -81,7 +81,7 @@ const usePendingCount = (enabled) => {
 const Brand = ({ compact = false }) => (
   <Link to="/" className="flex items-center gap-2.5">
     <img src={`${process.env.PUBLIC_URL}/college-logo.png`} alt="College logo" className={`${compact ? "h-8 w-8" : "h-9 w-9"} rounded-lg object-contain`} />
-    <span className="text-[15px] font-semibold tracking-tight text-slate-900">Alumni Hub</span>
+    <span className="text-[15px] font-semibold tracking-tight text-slate-900">GBPIET AlumniHub</span>
   </Link>
 );
 
@@ -181,7 +181,7 @@ const Shell = () => {
 
   // Unread count in the browser tab title.
   useEffect(() => {
-    document.title = total > 0 ? `(${total}) Alumni Hub` : "Alumni Hub";
+    document.title = total > 0 ? `(${total}) GBPIET AlumniHub` : "GBPIET AlumniHub";
   }, [total]);
 
   const handleLogout = async () => {

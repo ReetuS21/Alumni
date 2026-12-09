@@ -84,7 +84,7 @@ export const AuthPage = () => {
         userRole = await login(form.email.trim(), form.password);
         if (!userRole) {
           await logout();
-          throw new Error("This account has no Alumni Hub role. Please register again or contact the administrator.");
+          throw new Error("This account has no GBPIET AlumniHub role. Please register again or contact the administrator.");
         }
       }
       navigate(dashboardPath(userRole), { replace: true });
@@ -105,7 +105,7 @@ export const AuthPage = () => {
 
         <div className="relative flex items-center gap-3">
           <img src={`${process.env.PUBLIC_URL}/college-logo.png`} alt="College logo" className="h-11 w-11 rounded-xl bg-white p-1 object-contain" />
-          <span className="text-xl font-bold">Alumni Hub</span>
+          <span className="text-xl font-bold">GBPIET AlumniHub</span>
         </div>
 
         <div className="relative max-w-lg space-y-10">
@@ -133,7 +133,7 @@ export const AuthPage = () => {
           </ul>
         </div>
 
-        <p className="relative text-xs text-blue-200">© {new Date().getFullYear()} Alumni Hub · Students · Faculty · Alumni</p>
+        <p className="relative text-xs text-blue-200">© {new Date().getFullYear()} GBPIET AlumniHub · Students · Faculty · Alumni</p>
       </div>
 
       {/* Form panel */}
@@ -142,7 +142,7 @@ export const AuthPage = () => {
           <div className="mb-8 lg:hidden">
             <div className="flex items-center gap-3">
               <img src={`${process.env.PUBLIC_URL}/college-logo.png`} alt="College logo" className="h-10 w-10 rounded-xl" />
-              <span className="text-xl font-semibold tracking-tight">Alumni Hub</span>
+              <span className="text-xl font-semibold tracking-tight">GBPIET AlumniHub</span>
             </div>
             <p className="mt-2 text-sm text-slate-500">Where your campus connects to careers.</p>
           </div>
@@ -239,7 +239,7 @@ export const AuthPage = () => {
           </form>
 
           <p className="mt-6 text-center text-sm text-slate-500">
-            {isReset ? "Remembered it?" : isSignUp ? "Already have an account?" : "New to Alumni Hub?"}{" "}
+            {isReset ? "Remembered it?" : isSignUp ? "Already have an account?" : "New to GBPIET AlumniHub?"}{" "}
             <button type="button" className="font-semibold text-blue-600 hover:underline" onClick={() => switchMode(isSignUp || isReset ? "signin" : "signup")}>
               {isSignUp || isReset ? "Sign in" : "Create an account"}
             </button>

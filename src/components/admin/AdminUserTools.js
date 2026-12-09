@@ -128,7 +128,7 @@ export const ReviewActions = ({ user, size = "sm", onDone }) => {
       >
         <p className="mb-3 text-sm text-slate-600">
           {dialog === "rejected"
-            ? "This person will not be able to use Alumni Hub. You can approve them later if needed."
+            ? "This person will not be able to use GBPIET AlumniHub. You can approve them later if needed."
             : "This person will lose access immediately. You can reactivate the account at any time."}
         </p>
         <Field label="Reason (shown to the user, optional)">

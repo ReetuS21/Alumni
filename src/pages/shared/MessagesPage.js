@@ -15,7 +15,7 @@ const MAX_LEN = 2000;
 
 const otherOf = (c, uid) => {
   const otherUid = (c.participants || []).find((p) => p !== uid) || "";
-  return { uid: otherUid, name: c.names?.[otherUid] || "Alumni Hub member", role: c.roles?.[otherUid] || "", photoURL: c.photos?.[otherUid] || "" };
+  return { uid: otherUid, name: c.names?.[otherUid] || "GBPIET AlumniHub member", role: c.roles?.[otherUid] || "", photoURL: c.photos?.[otherUid] || "" };
 };
 
 const NewMessageModal = ({ open, onClose }) => {

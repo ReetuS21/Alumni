@@ -45,7 +45,7 @@ export const emailAdminNewRegistration = ({ name, email, role }, { preapproved =
   sendEmail({
     toEmail: ADMIN_ALERT_EMAIL,
     toName: "Super Admin",
-    subject: `New ${ROLE_LABEL[role] || role} registration on Alumni Hub: ${name}`,
+    subject: `New ${ROLE_LABEL[role] || role} registration on GBPIET AlumniHub: ${name}`,
     message: preapproved
       ? `${name} (${email}) registered as ${ROLE_LABEL[role] || role}. The email is on the roll list, so the account was approved automatically.`
       : `${name} (${email}) registered as ${ROLE_LABEL[role] || role} and is waiting for your approval.`,
@@ -57,7 +57,7 @@ export const emailAccountApproved = ({ name, email }) =>
   sendEmail({
     toEmail: email,
     toName: name,
-    subject: "Your Alumni Hub account is approved",
-    message: `Hi ${name}, your Alumni Hub account has been approved. You can now sign in and use every feature of the platform.`,
+    subject: "Your GBPIET AlumniHub account is approved",
+    message: `Hi ${name}, your GBPIET AlumniHub account has been approved. You can now sign in and use every feature of the platform.`,
     link: "/auth",
   });

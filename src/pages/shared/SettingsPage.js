@@ -233,7 +233,7 @@ export const SettingsPage = () => {
             <span className="flex items-center gap-1 font-semibold">
               <AlertTriangle className="h-4 w-4" /> This cannot be undone.
             </span>
-            Everything you created on Alumni Hub is deleted, including private conversations with other people.
+            Everything you created on GBPIET AlumniHub is deleted, including private conversations with other people.
           </Alert>
           <Field label="Your password">
             <input type="password" className="input" autoComplete="current-password" value={deletePassword} onChange={(e) => setDeletePassword(e.target.value)} />

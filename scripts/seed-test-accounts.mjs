@@ -64,7 +64,7 @@ const ACCOUNTS = [
       {
         type: "notice",
         title: "Campus placement drive — update your profiles",
-        body: "All final-year MCA students: complete your Alumni Hub profile before Friday 5 PM. Recruiters and alumni will be shortlisting from the platform.",
+        body: "All final-year MCA students: complete your GBPIET AlumniHub profile before Friday 5 PM. Recruiters and alumni will be shortlisting from the platform.",
       },
       {
         type: "poll",
@@ -73,7 +73,7 @@ const ACCOUNTS = [
         options: ["Full-stack with React & Node.js", "Cloud & DevOps basics", "AI app development with Python"],
       },
     ],
-    message: "Welcome to Alumni Hub! Students, post your questions here — teachers and alumni will answer.",
+    message: "Welcome to GBPIET AlumniHub! Students, post your questions here — teachers and alumni will answer.",
   },
   {
     email: "alumni@gmail.com",
